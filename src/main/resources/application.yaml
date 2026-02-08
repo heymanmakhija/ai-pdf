@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: afp
+  datasource:
+    url: jdbc:postgresql://localhost:5432/mydatabase
+    username: myuser
+    password: secret
+  sql:
+    init:
+      mode: always
+  ai:
+    retry:
+      max-attempts: 5
+      backoff:
+        initial-interval: 2s
+        multiplier: 3
+        max-interval: 60s
+      on-http-codes: 429, 500, 502, 503, 504
+    openai:
+      api-key: ${OPENAI_API_KEY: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}
+      chat:
+        options:
+          model: gpt-4o-mini
+    vectorstore:
+      pgvector:
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+        dimensions: 1536
+        initialize-schema: true
+        max-document-batch-size: 5
