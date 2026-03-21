@@ -9,13 +9,20 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Component;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @Component
 public class DataLoader {
 
+    private static final Logger logger = LoggerFactory.getLogger(DataLoader.class);
+
     private final VectorStore vectorStore;
 
     private final JdbcClient jdbcClient;
+
+    @Value("${spring.ai.openai.api-key:}")
+    private String openAiApiKey;
 
     @Value("classpath:/grok_system_design_interview.pdf")
     private Resource pdfResource;
@@ -35,6 +42,11 @@ public class DataLoader {
         System.out.println("No of Records in the PG Vector Store = " + count);
 
         if (count == 0) {
+            if (openAiApiKey == null || openAiApiKey.isBlank()) {
+                logger.warn("Skipping PDF indexing because OPENAI_API_KEY is not configured. The app will start, but search results will remain empty until documents are indexed.");
+                return;
+            }
+
             System.out.println("Loading System Design PDF in the PG Vector Store");
             PdfDocumentReaderConfig config
                     = PdfDocumentReaderConfig.builder()

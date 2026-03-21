@@ -2,7 +2,7 @@ spring:
   application:
     name: afp
   datasource:
-    url: jdbc:postgresql://localhost:5432/mydatabase
+    url: jdbc:postgresql://localhost:5433/mydatabase
     username: myuser
     password: secret
   sql:
