@@ -29,7 +29,7 @@ Core implementation:
 ## Prerequisites
 
 - Java 17
-- Docker or a local PostgreSQL instance with the `vector` extension
+- Docker
 - An OpenAI API key
 
 ## Configuration
@@ -41,7 +41,12 @@ Default local database settings:
 - Database: `mydatabase`
 - Username: `myuser`
 - Password: `secret`
-- Port: `5432`
+- Port: `5433`
+
+Notes:
+
+- The project is pinned to Java 17 through [`gradle.properties`](/Users/hemantmakhija/Documents/Coding Stuff/PersonalProjects/SB/ai-pdf/gradle.properties), so `./gradlew` uses the correct JDK even if your shell default is older.
+- Port `5433` is used intentionally to avoid conflicts with a local PostgreSQL server already running on the default `5432`.
 
 Set your OpenAI API key before starting the app:
 
@@ -61,6 +66,13 @@ Start the application:
 
 ```bash
 ./gradlew bootRun
+```
+
+If you change Docker or database settings, recreate the database container:
+
+```bash
+docker compose down -v
+docker compose up -d
 ```
 
 Run tests:
@@ -179,7 +191,7 @@ public class SearchApiExample {
 
 If startup fails:
 
-- Confirm PostgreSQL is running on port `5432`.
+- Confirm PostgreSQL is running on port `5433`.
 - Confirm the `vector_store` table and `vector` extension can be created.
-- Confirm `OPENAI_API_KEY` is set.
+- Confirm `OPENAI_API_KEY` is set to a valid key. The app will not start without it because Spring AI needs it to create the embedding model.
 - Check that the model configured in [`application.yaml`](/Users/hemantmakhija/Documents/Coding Stuff/PersonalProjects/SB/ai-pdf/src/main/resources/application.yaml) is available to your API key.
