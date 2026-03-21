@@ -76,7 +76,7 @@ public class DataLoader {
                 // Wait between batches to respect rate limits (except for last batch)
                 if (end < documents.size()) {
                     try {
-                        Thread.sleep(5000); // 5 second delay between batches
+                        Thread.sleep(5000); // 5 seconds delay between batches
                     } catch (InterruptedException e) {
                         Thread.currentThread().interrupt();
                         throw new RuntimeException("Interrupted while loading documents", e);
